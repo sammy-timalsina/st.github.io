@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #17212b;
+  --muted: #55636f;
+  --line: #dce2e7;
+  --accent: #0a5fa8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11181f;
+    --text: #e6ebef;
+    --muted: #9aa8b4;
+    --line: #2a353f;
+    --accent: #7ab8ee;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.55 "IBM Plex Sans", system-ui, sans-serif;
+}
+
+h1 { font-size: 2.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { margin: 4.5rem 0 1rem; font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.intro { max-width: 36rem; margin: 1rem 0 1.5rem; font-size: 1.25rem; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+.projects { padding: 0; list-style: none; }
+
+.projects li {
+  display: grid;
+  grid-template-columns: 14rem 1fr 13rem 3rem;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.projects li a { text-align: right; }
+.stack, dd { color: var(--muted); }
+
+dl div {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+dt { font-weight: 600; }
+dd { margin: 0; }
+
+@media (max-width: 48rem) {
+  body { padding: 3rem 1.25rem; }
+  h1 { font-size: 2.25rem; }
+  .projects li, dl div { grid-template-columns: 1fr; }
+  .projects li a { justify-self: start; text-align: left; }
+}
